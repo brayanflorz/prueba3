@@ -1,0 +1,24 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{userId}/{allPaths=**} {
+      // Clients can only upload images inside their own folder
+      // Limit to 5MB (5 * 1024 * 1024 = 5242880 bytes)
+      // Must be an image file type
+      allow read: if request.auth != null && (request.auth.uid == userId || request.auth.token.email == "prestakashwk@gmail.com" || request.auth.uid == "admin");
+      
+      allow create: if request.auth != null 
+                    && request.auth.uid == userId
+                    && request.resource.size < 5242880
+                    && request.resource.contentType.matches("image/.*");
+                    
+      // Prevent clients from deleting or modifying files once uploaded, only allow admin
+      allow update, delete: if request.auth != null && (request.auth.token.email == "prestakashwk@gmail.com" || request.auth.uid == "admin");
+    }
+
+    // Fallback rule for absolute safety in other directories
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null && (request.auth.token.email == "prestakashwk@gmail.com" || request.auth.uid == "admin");
+    }
+  }
+}

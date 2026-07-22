@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      // Regla básica de seguridad: Solo usuarios autenticados pueden acceder.
+      // TODO para el programador: Implementar roles granulares (admin vs client).
+      allow read, write: if request.auth != null;
+    }
+  }
+}

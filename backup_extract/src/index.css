@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Force cyan and teal to resolve to the brand's premium lime/lemon green colors */
+  --color-teal-50: #f7fee7;
+  --color-teal-100: #ecfccb;
+  --color-teal-200: #d9f99d;
+  --color-teal-300: #bef264;
+  --color-teal-400: #a3e635;
+  --color-teal-500: #84cc16;
+  --color-teal-600: #65a30d;
+  --color-teal-700: #4d7c0f;
+  --color-teal-800: #3f6212;
+  --color-teal-900: #365314;
+  --color-teal-950: #1a2e05;
+
+  --color-cyan-50: #f7fee7;
+  --color-cyan-100: #ecfccb;
+  --color-cyan-200: #d9f99d;
+  --color-cyan-300: #bef264;
+  --color-cyan-400: #a3e635;
+  --color-cyan-500: #84cc16;
+  --color-cyan-600: #65a30d;
+  --color-cyan-700: #4d7c0f;
+  --color-cyan-800: #3f6212;
+  --color-cyan-900: #365314;
+  --color-cyan-950: #1a2e05;
+}
+
+/* Custom micro transitions and animations */
+.step-entrance {
+  animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulsing loader with lime (lemon green) shadows */
+.credit-pulse {
+  box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.4);
+  animation: creditPulse 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes creditPulse {
+  to {
+    box-shadow: 0 0 0 18px rgba(163, 230, 53, 0);
+  }
+}
+
+/* Scanning scanline animation for neobank camera receipt scanner */
+@keyframes scan {
+  0%, 100% {
+    transform: translateY(0px) translateY(8px);
+  }
+  50% {
+    transform: translateY(345px) translateY(-8px);
+  }
+}
+
+/* Scrollbar reset overrides for unified workspace */
+#unified_master_workspace,
+#unified_master_workspace * {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE 10+ */
+}
+
+#unified_master_workspace::-webkit-scrollbar,
+#unified_master_workspace *::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Fade-In and Drawer animations for mobile navigation overlays */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Custom scrollbar class utilities for layout wrappers */
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none !important;
+}
+.scrollbar-hidden {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+/* Force visible custom horizontal scrollbars even inside the unified workspace */
+#unified_master_workspace .scrollbar-x-visible::-webkit-scrollbar {
+  display: block !important;
+  height: 4px !important;
+}
+#unified_master_workspace .scrollbar-x-visible::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-radius: 9999px !important;
+}
+#unified_master_workspace .scrollbar-x-visible::-webkit-scrollbar-thumb {
+  background: rgba(163, 230, 53, 0.35) !important;
+  border-radius: 9999px !important;
+}
+#unified_master_workspace .scrollbar-x-visible::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 230, 53, 0.6) !important;
+}
+#unified_master_workspace .scrollbar-x-visible {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(163, 230, 53, 0.35) rgba(255, 255, 255, 0.03) !important;
+}
+
+
